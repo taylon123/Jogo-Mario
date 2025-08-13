@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+.game-board {
+    width: 100%;
+    height: 95vh;
+    border-bottom: 23px solid rgb(48, 105, 7);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#63c4eb, #E0F6FF);
+}
+
+.pipe {
+    position: absolute;
+    bottom: 0;
+    width: 60px;
+    animation: pipe-animations 1.5s infinite linear;
+    z-index: 1; 
+}
+
+.mario {
+    width: 130px;
+    position: absolute;
+    bottom: 0px;
+}
+
+.jump {
+    animation: mario-animation 500ms ease-out;
+}
+
+.cloud {
+    width: 500px;
+    position: absolute;
+    animation: cloud 20s infinite linear;
+}
+
+.game-over {
+    visibility: hidden;
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(65, 57, 57, 0.363);
+    z-index: 1000; 
+}
+
+.restart {
+    height: 60px;
+    width: 200px; 
+    border-radius: 8px;
+    border: none;
+    font-size: 20px;
+    background-color: #4c6baf;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.restart:hover {
+    background-color: #45a049; 
+}
+
+.restart:active {
+    background-color: #3e8e41; 
+}
+
+.counter {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    font-size: 50px;
+    color: #000000;
+    background-color: rgba(246, 246, 248, 0);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.change-skin {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    height: 40px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #ffb300;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.change-skin:hover {
+    background-color: #ffa000;
+}
+
+@keyframes pipe-animations {
+    from {
+        right: -80px;
+    }
+    to {
+        right: 100%;
+    }
+}
+
+@keyframes mario-animation {
+    0% { bottom: 0; }
+    40%, 50%, 60% { bottom: 120px; }
+    100% { bottom: 0px; }
+}
+
+@keyframes cloud {
+    from { right: -550px; }
+    to { right: 100%; }
+}
+
+@media (max-width: 620px) {
+    .mario {
+        width: 110px;
+        bottom: 0px;
+    }
+    .pipe {
+        width: 50px;
+        animation: pipe-animations 1.5s infinite linear;
+    }
+}
